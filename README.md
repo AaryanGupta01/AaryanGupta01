@@ -2,6 +2,15 @@
   <img width="100%" src="./assets/header-v2.svg" alt="Aaryan Gupta animated header" />
 </div>
 
+<div align="center">
+  <img width="49%" src="./assets/stats.svg" alt="GitHub Stats" />
+  <img width="49%" src="./assets/languages.svg" alt="Top Languages" />
+</div>
+
+<div align="center">
+  <img width="100%" src="./assets/contributions.svg" alt="GitHub Contributions" />
+</div>
+
 <br />
 
 <div align="center">
