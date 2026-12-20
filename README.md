@@ -17,7 +17,7 @@
 
 ### `~/about` • About Me
 * 🔭 Building **Multi-Agent RAG pipelines, Computer Vision systems, and low-latency IoT hardware**.
-* 💡 Focused on **Agentic AI, Data Science, Full-Stack Systems, and Embedded Security** (3 Indian Patents filed).
+* 💡 Focused on **Agentic AI, Data Science, Full-Stack Systems, and Embedded Security**.
 * 📫 Reach me: **aaryang0108@gmail.com**
 
 ---
@@ -25,7 +25,7 @@
 ### `~/stack` • How My Stack Fits Together
 
 <div align="center">
-  <img width="100%" src="./assets/stack.svg" alt="Aaryan Gupta Architecture Stack Tree" />
+  <img width="100%" src="./assets/stack-v2.svg" alt="Aaryan Gupta Architecture Stack Tree" />
 </div>
 
 ---

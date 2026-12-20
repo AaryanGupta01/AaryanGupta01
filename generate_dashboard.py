@@ -576,7 +576,7 @@ def build_stack_svg():
             (584, 56, "MongoDB"),
             (320, 108, "AWS"),
         ]),
-        (248, 188, "Data & AI", "#39d353", [
+        (248, 188, "Data &amp; AI", "#39d353", [
             (108, 146, "Google Earth Engine"),
             (108, 188, "Jupyter"),
             (108, 230, "LLMs / RAG"),
@@ -683,5 +683,5 @@ if __name__ == "__main__":
     (out_dir / "languages.svg").write_text(build_languages_svg(), encoding="utf-8")
     (out_dir / "contributions.svg").write_text(build_contributions_svg(days), encoding="utf-8")
     (out_dir / "shooter.svg").write_text(build_shooter_svg(days), encoding="utf-8")
-    (out_dir / "stack.svg").write_text(build_stack_svg(), encoding="utf-8")
-    print(f"Generated stats.svg, languages.svg, contributions.svg, shooter.svg, stack.svg ({len(days)} days)")
+    (out_dir / "stack-v2.svg").write_text(build_stack_svg(), encoding="utf-8")
+    print(f"Generated stats.svg, languages.svg, contributions.svg, shooter.svg, stack-v2.svg ({len(days)} days)")
