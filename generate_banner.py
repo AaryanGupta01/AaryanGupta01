@@ -42,8 +42,8 @@ HALF_AVATAR = [
 ]
 AVATAR = [row + row[-2::-1] for row in HALF_AVATAR]
 
-CELL = 7
-GAP = 2
+CELL = 6
+GAP = 1.5
 STEP = CELL + GAP
 BG = "#0a110d"
 BORDER = "#1b3523"
@@ -82,13 +82,13 @@ for ch in DISPLAY_NAME:
     for r in range(7):
         rows[r] += glyph[r]
 
-name_x, name_y = 248, 56
+name_x, name_y = 248, 60
 for r, row in enumerate(rows):
     for c, ch in enumerate(row):
         if ch != "#":
             continue
-        x = name_x + c * STEP
-        y = name_y + r * STEP
+        x = round(name_x + c * STEP, 1)
+        y = round(name_y + r * STEP, 1)
         delay = round(c * 0.035 + rng.uniform(0, 0.25), 2)
         rects.append(
             f'<rect class="px" x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="1.5" '
@@ -96,7 +96,7 @@ for r, row in enumerate(rows):
         )
 
 # Less [][][][][] More legend
-leg_x, leg_y = 700, 128
+leg_x, leg_y = 735, 128
 legend = f'<text class="mono dim" x="{leg_x - 32}" y="{leg_y + 8}">Less</text>'
 for i, col in enumerate([DIM] + GREENS):
     legend += f'<rect x="{leg_x + i * 11}" y="{leg_y}" width="8" height="8" rx="1.5" fill="{col}"/>'
