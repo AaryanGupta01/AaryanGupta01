@@ -145,7 +145,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="8
   <text class="mono handle" x="248" y="210">@{USERNAME}</text>
 </svg>'''
 
-out = Path("assets/header.svg")
+out = Path("assets/header-v2.svg")
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(svg, encoding="utf-8")
 print(f"Generated {out} ({len(rects)} pixel squares)")

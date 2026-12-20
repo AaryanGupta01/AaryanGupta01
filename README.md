@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="100%" src="./assets/header.svg?v=2" alt="Aaryan Gupta animated header" />
+  <img width="100%" src="./assets/header-v2.svg" alt="Aaryan Gupta animated header" />
 </div>
 
 <br />
