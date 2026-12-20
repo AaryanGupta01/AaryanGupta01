@@ -2,6 +2,8 @@
   <img width="100%" src="./assets/header-v2.svg" alt="Aaryan Gupta animated header" />
 </div>
 
+<br />
+
 <div align="center">
   <img width="49%" src="./assets/stats.svg" alt="GitHub Stats" />
   <img width="49%" src="./assets/languages.svg" alt="Top Languages" />
@@ -11,116 +13,63 @@
   <img width="100%" src="./assets/contributions.svg" alt="GitHub Contributions" />
 </div>
 
-<br />
+---
+
+### `~/about` • About Me
+* 🔭 Building **Multi-Agent RAG pipelines, Computer Vision systems, and low-latency IoT hardware**.
+* 💡 Focused on **Agentic AI, Data Science, Full-Stack Systems, and Embedded Security** (3 Indian Patents filed).
+* 🌐 Portfolio: **[aaryan-gupta-portfolio-fe7g.onrender.com](https://aaryan-gupta-portfolio-fe7g.onrender.com)**
+* 📫 Reach me: **aaryang0108@gmail.com**
+
+---
+
+### `~/stack` • How My Stack Fits Together
 
 <div align="center">
-  <h1>Hi there, I'm Aaryan Gupta👋</h1>
-  <h3>Developer | DATA SCIENCE | AI & Machine Learning Enthusiast | Problem Solver</h3>
-
+  <img width="100%" src="./assets/stack.svg" alt="Aaryan Gupta Architecture Stack Tree" />
 </div>
 
 ---
 
-### 🚀 About Me
-* 🔭 I’m currently building and experimenting with **AI applications, data analysis tools, and interactive web platforms**.
-* 💡 Passionate about **Computer Science, Software Engineering, and Full-Stack Development**.
-* 🎓 Always learning new frameworks, algorithms, and technologies to solve real-world problems.
-* 📫 How to reach me: **aaryang0108@gmail.com**
+### `~/tools` • Tech Stack & Tools
 
-
----
-
-### 💻 Tech Stack & Tools
-
-#### ⚡ Programming Languages
 <div align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" />
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/SQL-316192?style=for-the-badge&logo=microsoft-sql-server&logoColor=white" alt="SQL" />
+  <img src="https://img.shields.io/badge/Python-0e4429?style=for-the-badge&logo=python&logoColor=39d353" alt="Python" />
+  <img src="https://img.shields.io/badge/C-0e4429?style=for-the-badge&logo=c&logoColor=39d353" alt="C" />
+  <img src="https://img.shields.io/badge/C%2B%2B-0e4429?style=for-the-badge&logo=cplusplus&logoColor=39d353" alt="C++" />
+  <img src="https://img.shields.io/badge/Java-0e4429?style=for-the-badge&logo=openjdk&logoColor=39d353" alt="Java" />
+  <img src="https://img.shields.io/badge/JavaScript-0e4429?style=for-the-badge&logo=javascript&logoColor=39d353" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/SQL-0e4429?style=for-the-badge&logo=postgresql&logoColor=39d353" alt="SQL" />
 </div>
 <br />
-
-#### 🌐 Frontend, Backend & Web Frameworks
 <div align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+  <img src="https://img.shields.io/badge/React-0e4429?style=for-the-badge&logo=react&logoColor=39d353" alt="React" />
+  <img src="https://img.shields.io/badge/Flask-0e4429?style=for-the-badge&logo=flask&logoColor=39d353" alt="Flask" />
+  <img src="https://img.shields.io/badge/HTML5-0e4429?style=for-the-badge&logo=html5&logoColor=39d353" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-0e4429?style=for-the-badge&logo=css3&logoColor=39d353" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Jupyter-0e4429?style=for-the-badge&logo=jupyter&logoColor=39d353" alt="Jupyter" />
+  <img src="https://img.shields.io/badge/LLMs_%2F_RAG-0e4429?style=for-the-badge&logo=openai&logoColor=39d353" alt="LLMs / RAG" />
 </div>
 <br />
-
-#### 🗄️ Databases & Cloud
 <div align="center">
-  <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
-  <img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white" alt="AWS" />
-</div>
-<br />
-
-#### 🤖 AI, Data Science & Geospatial
-<div align="center">
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter" />
-  <img src="https://img.shields.io/badge/AI%20%2F%20ML-LLMs%20%26%20RAG-FF6F00?style=for-the-badge&logo=openai&logoColor=white" alt="AI / ML / RAG" />
-  <img src="https://img.shields.io/badge/Google%20Earth%20Engine-0F9D58?style=for-the-badge&logo=google&logoColor=white" alt="Google Earth Engine" />
-</div>
-<br />
-
-#### 🛠️ Version Control & IoT Hardware
-<div align="center">
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32 IoT" />
+  <img src="https://img.shields.io/badge/MongoDB-0e4429?style=for-the-badge&logo=mongodb&logoColor=39d353" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/MySQL-0e4429?style=for-the-badge&logo=mysql&logoColor=39d353" alt="MySQL" />
+  <img src="https://img.shields.io/badge/AWS-0e4429?style=for-the-badge&logo=amazonwebservices&logoColor=39d353" alt="AWS" />
+  <img src="https://img.shields.io/badge/Google_Earth_Engine-0e4429?style=for-the-badge&logo=googleearthengine&logoColor=39d353" alt="Google Earth Engine" />
+  <img src="https://img.shields.io/badge/ESP32_IoT-0e4429?style=for-the-badge&logo=espressif&logoColor=39d353" alt="ESP32 IoT" />
+  <img src="https://img.shields.io/badge/Git_%2F_GitHub-0e4429?style=for-the-badge&logo=github&logoColor=39d353" alt="Git / GitHub" />
 </div>
 
 ---
 
-### 🗺️ How My Stack Fits Together
+### `~/activity` • Contribution Invaders & Snake
 
-```mermaid
-mindmap
-  root((Aaryan))
-    Languages
-      Python
-      C / C++
-      Java
-      JavaScript
-      SQL
-    Web
-      React
-      Flask
-      HTML5 / CSS3
-    Data & AI
-      Jupyter
-      LLMs / RAG
-      Google Earth Engine
-    Infra
-      MongoDB
-      MySQL
-      AWS
-      Git / GitHub
-    Hardware
-      ESP32 IoT
-```
-
----
-
-### 📊 GitHub Stats & Activity
-<div align="center"> 
-<!-- Official GitHub Streak Stats -->
-<img src="https://streak-stats.demolab.com/?user=AaryanGupta01" alt="Aaryan's GitHub Streak" />
-</div>
-<br />
-
-  <!-- Reliable Dynamic Activity Line Graph -->
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=AaryanGupta01&bg_color=141321&color=00f2fe&line=00f2fe&point=00f2fe&area=true&hide_border=true" alt="Aaryan's Activity Graph" width="90%" />
-</div>
-<br />
-
-### 🐍 Contribution Activity
 <div align="center">
-  <!-- Ensure the URL below matches your exact working snake URL! -->
+  <img width="100%" src="./assets/shooter.svg" alt="GitHub Contribution Shooter Animation" />
+</div>
+
+<br />
+
+<div align="center">
   <img src="https://github.com/AaryanGupta01/AaryanGupta01/blob/output/github-contribution-grid-snake.svg" alt="Snake animation" />
 </div>
