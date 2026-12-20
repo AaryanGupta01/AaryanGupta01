@@ -35,8 +35,7 @@
   <!-- Contribution legend -->
   <text class="mono dim" x="703" y="136">Less</text><rect x="735" y="128" width="8" height="8" rx="1.5" fill="#112217"/><rect x="746" y="128" width="8" height="8" rx="1.5" fill="#0e4429"/><rect x="757" y="128" width="8" height="8" rx="1.5" fill="#006d32"/><rect x="768" y="128" width="8" height="8" rx="1.5" fill="#26a641"/><rect x="779" y="128" width="8" height="8" rx="1.5" fill="#39d353"/><text class="mono dim" x="793" y="136">More</text>
 
-  <!-- Role / Location / Handle -->
-  <text class="mono sub" x="248" y="164">Jupyter Notebook developer</text>
-  <text class="mono loc" x="248" y="188">📍 Earth</text>
-  <text class="mono handle" x="248" y="210">@AaryanGupta01</text>
+  <!-- Location / Handle -->
+  <text class="mono loc" x="248" y="172">📍 Earth</text>
+  <text class="mono handle" x="248" y="196">@AaryanGupta01</text>
 </svg>

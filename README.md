@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="100%" src="./assets/header-v2.svg" alt="Aaryan Gupta animated header" />
+  <img width="100%" src="./assets/header-v3.svg" alt="Aaryan Gupta animated header" />
 </div>
 
 <br />
@@ -18,7 +18,6 @@
 ### `~/about` • About Me
 * 🔭 Building **Multi-Agent RAG pipelines, Computer Vision systems, and low-latency IoT hardware**.
 * 💡 Focused on **Agentic AI, Data Science, Full-Stack Systems, and Embedded Security** (3 Indian Patents filed).
-* 🌐 Portfolio: **[aaryan-gupta-portfolio-fe7g.onrender.com](https://aaryan-gupta-portfolio-fe7g.onrender.com)**
 * 📫 Reach me: **aaryang0108@gmail.com**
 
 ---

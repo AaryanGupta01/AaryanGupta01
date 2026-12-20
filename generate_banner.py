@@ -4,7 +4,6 @@ from pathlib import Path
 # ── Customize these ──────────────────────────────────────────────
 USERNAME = "AaryanGupta01"
 DISPLAY_NAME = "Aaryan Gupta"
-SUBTITLE = "Jupyter Notebook developer"
 LOCATION = "Earth"
 # ─────────────────────────────────────────────────────────────────
 
@@ -139,13 +138,12 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="8
   <!-- Contribution legend -->
   {legend}
 
-  <!-- Role / Location / Handle -->
-  <text class="mono sub" x="248" y="164">{SUBTITLE}</text>
-  <text class="mono loc" x="248" y="188">📍 {LOCATION}</text>
-  <text class="mono handle" x="248" y="210">@{USERNAME}</text>
+  <!-- Location / Handle -->
+  <text class="mono loc" x="248" y="172">📍 {LOCATION}</text>
+  <text class="mono handle" x="248" y="196">@{USERNAME}</text>
 </svg>'''
 
-out = Path("assets/header-v2.svg")
+out = Path("assets/header-v3.svg")
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(svg, encoding="utf-8")
 print(f"Generated {out} ({len(rects)} pixel squares)")
