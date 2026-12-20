@@ -1,4 +1,10 @@
 <div align="center">
+  <img width="100%" src="./assets/header.svg" alt="Aaryan Gupta animated header" />
+</div>
+
+<br />
+
+<div align="center">
   <h1>Hi there, I'm Aaryan Gupta👋</h1>
   <h3>Developer | DATA SCIENCE | AI & Machine Learning Enthusiast | Problem Solver</h3>
 
