@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 42" width="880" height="42">
+  <style>
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace; }
+    .title { fill: #f3f4f6; font-size: 16px; font-weight: 700; }
+    .sub { fill: #6e7681; font-size: 11px; }
+    .px {
+      fill: #112217;
+      animation: wave 10s ease-in-out infinite;
+    }
+    @keyframes wave {
+      0%, 28%   { fill: var(--on); opacity: 1; }
+      36%       { fill: var(--g2); opacity: 0.6; }
+      44%, 52%  { fill: #112217;     opacity: 0.15; }
+      60%       { fill: var(--g1); opacity: 0.85; }
+      72%, 100% { fill: var(--on); opacity: 1; }
+    }
+  </style>
+  <rect x="4" y="13" width="6" height="6" rx="1.2" fill="#39d353"/>
+  <rect x="12" y="13" width="6" height="6" rx="1.2" fill="#26a641"/>
+  <rect x="4" y="21" width="6" height="6" rx="1.2" fill="#006d32"/>
+  <rect x="12" y="21" width="6" height="6" rx="1.2" fill="#39d353"/>
+  <text class="mono title" x="28" y="26">Projects</text>
+  <text class="mono sub" x="118" y="26">click a card to open it</text>
+  <rect class="px" x="604" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.0s; --on:#0e4429; --g1:#0e4429; --g2:#26a641"/><rect class="px" x="615" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.04s; --on:#0e4429; --g1:#39d353; --g2:#26a641"/><rect class="px" x="626" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.08s; --on:#0e4429; --g1:#006d32; --g2:#39d353"/><rect class="px" x="637" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.12s; --on:#0e4429; --g1:#39d353; --g2:#39d353"/><rect class="px" x="648" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.16s; --on:#0e4429; --g1:#006d32; --g2:#006d32"/><rect class="px" x="659" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.2s; --on:#0e4429; --g1:#26a641; --g2:#0e4429"/><rect class="px" x="670" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.24s; --on:#006d32; --g1:#26a641; --g2:#39d353"/><rect class="px" x="681" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.28s; --on:#006d32; --g1:#26a641; --g2:#0e4429"/><rect class="px" x="692" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.32s; --on:#006d32; --g1:#39d353; --g2:#0e4429"/><rect class="px" x="703" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.36s; --on:#006d32; --g1:#39d353; --g2:#0e4429"/><rect class="px" x="714" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.4s; --on:#006d32; --g1:#39d353; --g2:#006d32"/><rect class="px" x="725" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.44s; --on:#006d32; --g1:#0e4429; --g2:#006d32"/><rect class="px" x="736" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.48s; --on:#26a641; --g1:#006d32; --g2:#39d353"/><rect class="px" x="747" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.52s; --on:#26a641; --g1:#39d353; --g2:#26a641"/><rect class="px" x="758" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.56s; --on:#26a641; --g1:#006d32; --g2:#39d353"/><rect class="px" x="769" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.6s; --on:#26a641; --g1:#0e4429; --g2:#0e4429"/><rect class="px" x="780" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.64s; --on:#26a641; --g1:#006d32; --g2:#39d353"/><rect class="px" x="791" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.68s; --on:#26a641; --g1:#0e4429; --g2:#26a641"/><rect class="px" x="802" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.72s; --on:#39d353; --g1:#26a641; --g2:#0e4429"/><rect class="px" x="813" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.76s; --on:#39d353; --g1:#26a641; --g2:#0e4429"/><rect class="px" x="824" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.8s; --on:#39d353; --g1:#0e4429; --g2:#26a641"/><rect class="px" x="835" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.84s; --on:#39d353; --g1:#26a641; --g2:#006d32"/><rect class="px" x="846" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.88s; --on:#39d353; --g1:#26a641; --g2:#26a641"/><rect class="px" x="857" y="17" width="8" height="8" rx="1.5" style="animation-delay:0.92s; --on:#39d353; --g1:#006d32; --g2:#39d353"/>
+</svg>

@@ -400,170 +400,107 @@ def build_contributions_svg(days):
     return svg
 
 
-def build_shooter_svg(days):
-    # Organize into 52-53 weeks x 7 rows
-    weeks = []
-    cur_week = []
-    first_dt = datetime.strptime(days[0]["date"], "%Y-%m-%d")
-    start_dow = (first_dt.weekday() + 1) % 7
-    for _ in range(start_dow):
-        cur_week.append(None)
-    for d in days:
-        cur_week.append(d)
-        if len(cur_week) == 7:
-            weeks.append(cur_week)
-            cur_week = []
-    if cur_week:
-        while len(cur_week) < 7:
-            cur_week.append(None)
-        weeks.append(cur_week)
-
-    num_cols = len(weeks)
-    cell, gap = 11, 3
-    step = cell + gap
-    grid_w = num_cols * step - gap
-    gx = round((880 - grid_w) / 2, 1)
-    gy = 26
-
-    # Pick active cells to target as the ship sweeps left -> right -> left
-    targets = []
-    for c, wk in enumerate(weeks):
-        best_r = None
-        best_lvl = 0
-        for r in range(6, -1, -1):
-            d = wk[r]
-            if d and d.get("level", 0) >= 2:
-                best_r = r
-                best_lvl = d.get("level", 0)
-                if best_lvl >= 3:
-                    break
-        if best_r is not None and c % 2 == 0:
-            targets.append((c, best_r))
-    targets = targets[:20]
-    target_set = set(targets)
-
-    # Background stars
-    rng = random.Random(404)
-    stars = []
-    for _ in range(28):
-        sx = rng.randint(14, 866)
-        sy = rng.randint(14, 246)
-        sr = rng.choice([0.8, 1.0, 1.3])
-        stars.append(f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="#39d353" opacity="0.22"/>')
-
-    # Grid cells
-    cells_svg = []
-    for c, wk in enumerate(weeks):
-        for r, d in enumerate(wk):
-            if not d:
-                continue
-            x = round(gx + c * step, 1)
-            y = round(gy + r * step, 1)
-            lvl = min(4, max(0, int(d.get("level", 0))))
-            col = DIM if lvl == 0 else GREENS[lvl - 1]
-            if (c, r) in target_set:
-                # Ship travels gx -> gx + grid_w from 0% to 50% (12s loop => 6s sweep)
-                frac = c / max(1, num_cols - 1)
-                hit_s = round(frac * 5.6 + 0.2, 2)
-                cells_svg.append(
-                    f'<rect class="hit-cell" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" '
-                    f'style="--base:{col}; animation-delay:{hit_s}s"/>'
-                )
-            else:
-                cells_svg.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{col}"/>'
-                )
-
-    # Lasers & expanding rings for each target
-    lasers_svg = []
-    rings_svg = []
-    ship_y = 204
-    for (c, r) in targets:
-        cx = round(gx + c * step + cell / 2, 1)
-        cy = round(gy + r * step + cell / 2, 1)
-        frac = c / max(1, num_cols - 1)
-        fire_s = round(frac * 5.6, 2)
-        hit_s = round(fire_s + 0.25, 2)
-        dist_y = round(cy - ship_y, 1)
-
-        lasers_svg.append(
-            f'<circle class="laser" cx="{cx}" cy="{ship_y}" r="2.6" fill="#39d353" '
-            f'style="--dy:{dist_y}px; animation-delay:{fire_s}s"/>'
-        )
-        rings_svg.append(
-            f'<circle class="ring" cx="{cx}" cy="{cy}" r="5" fill="none" stroke="#39d353" stroke-width="1.8" '
-            f'style="animation-delay:{hit_s}s"/>'
+def build_projects_svgs():
+    # Header bar (880x44) with sweeping 24-square green bar
+    rng = random.Random(606)
+    bar_rects = []
+    for i in range(24):
+        x = 604 + i * 11
+        col = GREENS[min(3, int((i / 24) * 4))]
+        delay = round(i * 0.04, 2)
+        bar_rects.append(
+            f'<rect class="px" x="{x}" y="17" width="8" height="8" rx="1.5" '
+            f'style="animation-delay:{delay}s; --on:{col}; --g1:{rng.choice(GREENS)}; --g2:{rng.choice(GREENS)}"/>'
         )
 
-    ship_end = round(gx + grid_w - 18, 1)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" width="880" height="260">
+    header_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 42" width="880" height="42">
   <style>
-    .ship {{
-      animation: shipGlide 12s linear infinite;
+    .mono {{ font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace; }}
+    .title {{ fill: #f3f4f6; font-size: 16px; font-weight: 700; }}
+    .sub {{ fill: #6e7681; font-size: 11px; }}
+    .px {{
+      fill: {DIM};
+      animation: wave 10s ease-in-out infinite;
     }}
-    @keyframes shipGlide {{
-      0%   {{ transform: translateX({gx}px); }}
-      48%  {{ transform: translateX({ship_end}px); }}
-      52%  {{ transform: translateX({ship_end}px); }}
-      98%  {{ transform: translateX({gx}px); }}
-      100% {{ transform: translateX({gx}px); }}
-    }}
-    .laser {{
-      opacity: 0;
-      animation: shoot 12s ease-out infinite;
-    }}
-    @keyframes shoot {{
-      0%      {{ opacity: 0; transform: translateY(0px); }}
-      0.5%    {{ opacity: 1; transform: translateY(0px); }}
-      3.5%    {{ opacity: 1; transform: translateY(var(--dy)); }}
-      4.5%, 100% {{ opacity: 0; transform: translateY(var(--dy)); }}
-    }}
-    .ring {{
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: ripple 12s ease-out infinite;
-    }}
-    @keyframes ripple {{
-      0%      {{ opacity: 0; transform: scale(0.6); }}
-      1%      {{ opacity: 0.95; transform: scale(1); }}
-      6%      {{ opacity: 0; transform: scale(2.3); }}
-      100%    {{ opacity: 0; transform: scale(2.3); }}
-    }}
-    .hit-cell {{
-      fill: var(--base);
-      animation: flashCell 12s ease-out infinite;
-    }}
-    @keyframes flashCell {{
-      0%      {{ fill: var(--base); }}
-      1.5%    {{ fill: #7ee787; }}
-      6%, 100% {{ fill: var(--base); }}
-    }}
-    .flame {{
-      animation: flicker 0.25s ease-in-out infinite alternate;
-      transform-origin: center;
-    }}
-    @keyframes flicker {{
-      0%   {{ opacity: 0.65; transform: scaleY(0.85); }}
-      100% {{ opacity: 1; transform: scaleY(1.2); }}
+    @keyframes wave {{
+      0%, 28%   {{ fill: var(--on); opacity: 1; }}
+      36%       {{ fill: var(--g2); opacity: 0.6; }}
+      44%, 52%  {{ fill: {DIM};     opacity: 0.15; }}
+      60%       {{ fill: var(--g1); opacity: 0.85; }}
+      72%, 100% {{ fill: var(--on); opacity: 1; }}
     }}
   </style>
-  <rect x="1" y="1" width="878" height="258" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
-  {"".join(stars)}
-  {"".join(cells_svg)}
-  {"".join(lasers_svg)}
-  {"".join(rings_svg)}
-
-  <!-- Spaceship -->
-  <g class="ship">
-    <g transform="translate(0, {ship_y})">
-      <polygon class="flame" points="6,24 10,34 14,24" fill="#f97316"/>
-      <polygon points="10,0 20,24 14,21 10,25 6,21 0,24" fill="#3b82f6" stroke="#93c5fd" stroke-width="1"/>
-      <polygon points="10,6 13,16 7,16" fill="#e0f2fe"/>
-    </g>
-  </g>
+  <rect x="4" y="13" width="6" height="6" rx="1.2" fill="#39d353"/>
+  <rect x="12" y="13" width="6" height="6" rx="1.2" fill="#26a641"/>
+  <rect x="4" y="21" width="6" height="6" rx="1.2" fill="#006d32"/>
+  <rect x="12" y="21" width="6" height="6" rx="1.2" fill="#39d353"/>
+  <text class="mono title" x="28" y="26">Projects</text>
+  <text class="mono sub" x="118" y="26">click a card to open it</text>
+  {"".join(bar_rects)}
 </svg>'''
-    return svg
+
+    repos = [
+        ("Dream_Trip_Planner", "github.com/aaryangupta01/Dream_Trip_Planner", "HTML", "#e34c26", 0),
+        ("Lost-and-Found", "github.com/aaryangupta01/Lost-and-Found", "HTML", "#e34c26", 0),
+        ("Pothole-Detector-AI", "github.com/aaryangupta01/Pothole-detector-AI", "Python", "#3572A5", 0),
+        ("Agentic-AI", "github.com/aaryangupta01/Agentic-AI", "Jupyter Notebook", "#DA5B0B", 0),
+    ]
+
+    card_svgs = []
+    for idx, (name, url, lang, lang_col, stars) in enumerate(repos):
+        mini_grid = []
+        base_delay = idx * 0.25
+        for r in range(3):
+            for c in range(3):
+                mx = 372 + c * 11
+                my = 20 + r * 11
+                col = rng.choice([DIM] + GREENS[1:])
+                d = round(base_delay + (r + c) * 0.08, 2)
+                mini_grid.append(
+                    f'<rect class="px" x="{mx}" y="{my}" width="8" height="8" rx="1.5" '
+                    f'style="animation-delay:{d}s; --on:{col}; --g1:{rng.choice(GREENS)}; --g2:{rng.choice(GREENS)}"/>'
+                )
+
+        card_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 132" width="430" height="132">
+  <style>
+    .mono {{ font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace; }}
+    .name {{ fill: #f3f4f6; font-size: 16px; font-weight: 700; }}
+    .url {{ fill: #6e7681; font-size: 10.5px; }}
+    .lang {{ fill: #9ca3af; font-size: 10.5px; font-weight: 600; }}
+    .star {{ fill: #9ca3af; font-size: 11px; font-weight: 600; }}
+    .px {{
+      fill: {DIM};
+      animation: wave 10s ease-in-out infinite;
+    }}
+    .fade {{
+      animation: fadewave 10s ease-in-out infinite;
+    }}
+    @keyframes wave {{
+      0%, 28%   {{ fill: var(--on); opacity: 1; }}
+      36%       {{ fill: var(--g2); opacity: 0.6; }}
+      44%, 52%  {{ fill: {DIM};     opacity: 0.15; }}
+      60%       {{ fill: var(--g1); opacity: 0.85; }}
+      72%, 100% {{ fill: var(--on); opacity: 1; }}
+    }}
+    @keyframes fadewave {{
+      0%, 28%   {{ opacity: 1; }}
+      42%, 52%  {{ opacity: 0.18; }}
+      72%, 100% {{ opacity: 1; }}
+    }}
+  </style>
+  <rect x="1" y="1" width="428" height="130" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
+  <g class="fade" style="animation-delay:{round(base_delay, 2)}s">
+    <text class="mono name" x="22" y="38">{name}</text>
+    <text class="mono url" x="22" y="58">{url}</text>
+  </g>
+  {"".join(mini_grid)}
+  <rect x="22" y="101" width="8" height="8" rx="1.5" fill="{lang_col}"/>
+  <text class="mono lang" x="36" y="109">{lang}</text>
+  <text class="mono star" x="406" y="109" text-anchor="end">★ {stars}</text>
+</svg>'''
+        card_svgs.append(card_svg)
+
+    return header_svg, card_svgs
 
 
 def build_stack_svg():
@@ -682,6 +619,9 @@ if __name__ == "__main__":
     (out_dir / "stats.svg").write_text(build_stats_svg(), encoding="utf-8")
     (out_dir / "languages.svg").write_text(build_languages_svg(), encoding="utf-8")
     (out_dir / "contributions.svg").write_text(build_contributions_svg(days), encoding="utf-8")
-    (out_dir / "shooter.svg").write_text(build_shooter_svg(days), encoding="utf-8")
     (out_dir / "stack-v2.svg").write_text(build_stack_svg(), encoding="utf-8")
-    print(f"Generated stats.svg, languages.svg, contributions.svg, shooter.svg, stack-v2.svg ({len(days)} days)")
+    p_header, p_cards = build_projects_svgs()
+    (out_dir / "projects-header.svg").write_text(p_header, encoding="utf-8")
+    for idx, c_svg in enumerate(p_cards, 1):
+        (out_dir / f"proj-{idx}.svg").write_text(c_svg, encoding="utf-8")
+    print(f"Generated stats.svg, languages.svg, contributions.svg, stack-v2.svg, projects-header.svg, proj-1..4.svg ({len(days)} days)")

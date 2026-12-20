@@ -61,13 +61,22 @@
 
 ---
 
-### `~/activity` • Contribution Invaders & Snake
-
 <div align="center">
-  <img width="100%" src="./assets/shooter.svg" alt="GitHub Contribution Shooter Animation" />
+  <img width="100%" src="./assets/projects-header.svg" alt="Projects Header" />
 </div>
 
-<br />
+<div align="center">
+  <a href="https://github.com/AaryanGupta01/Dream_Trip_Planner"><img width="49%" src="./assets/proj-1.svg" alt="Dream_Trip_Planner" /></a>
+  <a href="https://github.com/AaryanGupta01/Lost-and-Found"><img width="49%" src="./assets/proj-2.svg" alt="Lost-and-Found" /></a>
+</div>
+<div align="center">
+  <a href="https://github.com/AaryanGupta01/Pothole-detector-AI"><img width="49%" src="./assets/proj-3.svg" alt="Pothole-Detector-AI" /></a>
+  <a href="https://github.com/AaryanGupta01/Agentic-AI"><img width="49%" src="./assets/proj-4.svg" alt="Agentic-AI" /></a>
+</div>
+
+---
+
+### `~/activity` • Contribution Snake
 
 <div align="center">
   <img src="https://github.com/AaryanGupta01/AaryanGupta01/blob/output/github-contribution-grid-snake.svg" alt="Snake animation" />
