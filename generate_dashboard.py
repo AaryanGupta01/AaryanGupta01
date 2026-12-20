@@ -633,12 +633,11 @@ def build_night_city_svg(days):
     nights_lit = sum(1 for d in days if d["count"] > 0)
     max_count = max((d["count"] for d in days), default=1)
 
-    # Isometric projection vectors
-    # Week column goes down-right (+wx, +wy); day row goes down-left (-rx, +ry)
-    origin_x, origin_y = 148.0, 210.0
-    wx, wy = 11.4, 4.4
-    rx, ry = -11.4, 4.4
-    bw, bd = 9.0, 3.5
+    # Isometric projection vectors (positioned so all 53 weeks fit comfortably inside 880x440)
+    origin_x, origin_y = 156.0, 155.0
+    wx, wy = 11.0, 4.2
+    rx, ry = -11.0, 4.2
+    bw, bd = 8.6, 3.3
 
     rng = random.Random(707)
 
@@ -834,5 +833,5 @@ if __name__ == "__main__":
     (out_dir / "projects-header.svg").write_text(p_header, encoding="utf-8")
     for idx, c_svg in enumerate(p_cards, 1):
         (out_dir / f"proj-{idx}.svg").write_text(c_svg, encoding="utf-8")
-    (out_dir / "night-city.svg").write_text(build_night_city_svg(days), encoding="utf-8")
-    print(f"Generated stats.svg, languages.svg, contributions.svg, stack-v2.svg, projects-header.svg, proj-1..4.svg, night-city.svg ({len(days)} days)")
+    (out_dir / "night-city-v2.svg").write_text(build_night_city_svg(days), encoding="utf-8")
+    print(f"Generated stats.svg, languages.svg, contributions.svg, stack-v2.svg, projects-header.svg, proj-1..4.svg, night-city-v2.svg ({len(days)} days)")

@@ -79,5 +79,5 @@
 ### `~/night-city` • The city never sleeps
 
 <div align="center">
-  <img width="100%" src="./assets/night-city.svg" alt="Night City Isometric Contribution Skyline" />
+  <img width="100%" src="./assets/night-city-v2.svg" alt="Night City Isometric Contribution Skyline" />
 </div>
