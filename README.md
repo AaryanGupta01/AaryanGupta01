@@ -76,8 +76,8 @@
 
 ---
 
-### `~/activity` • Contribution Snake
+### `~/night-city` • The city never sleeps
 
 <div align="center">
-  <img src="https://github.com/AaryanGupta01/AaryanGupta01/blob/output/github-contribution-grid-snake.svg" alt="Snake animation" />
+  <img width="100%" src="./assets/night-city.svg" alt="Night City Isometric Contribution Skyline" />
 </div>
