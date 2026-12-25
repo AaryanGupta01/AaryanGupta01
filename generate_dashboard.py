@@ -1,7 +1,9 @@
 import json
+import math
+import os
 import random
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 USERNAME = "AaryanGupta01"
@@ -11,6 +13,17 @@ BORDER = "#1b3523"
 DIM = "#112217"
 GREENS = ["#0e4429", "#006d32", "#26a641", "#39d353"]
 
+
+def github_get(url):
+    headers = {"User-Agent": "AaryanGupta01-Banner-Gen", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
 # ── Fetch real contribution data ─────────────────────────────────
 def fetch_contributions(username):
     url = f"https://github-contributions-api.jogruber.de/v4/{username}?y=last"
@@ -18,6 +31,64 @@ def fetch_contributions(username):
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return data.get("contributions", [])
+
+
+def fetch_github_stats(username, days):
+    commits = sum(d["count"] for d in days)
+    stats = {"commits": commits, "prs": 8, "issues": 0, "stars": 0, "repos": 11}
+    langs = [
+        ("Jupyter Note.", 80, "#39d353"),
+        ("Python", 11, "#26a641"),
+        ("HTML", 5, "#006d32"),
+        ("C++", 3, "#0e4429"),
+        ("JavaScript", 1, "#8b949e"),
+    ]
+    repo_stars = {}
+
+    try:
+        user_data = github_get(f"https://api.github.com/users/{username}")
+        stats["repos"] = int(user_data.get("public_repos", stats["repos"]))
+
+        repos = github_get(f"https://api.github.com/users/{username}/repos?per_page=100&type=owner")
+        stats["stars"] = sum(int(r.get("stargazers_count", 0)) for r in repos)
+        for r in repos:
+            repo_stars[r.get("name", "").lower()] = int(r.get("stargazers_count", 0))
+
+        # Count languages by repository count / size across non-fork repos
+        lang_counts = {}
+        for r in repos:
+            if r.get("fork"):
+                continue
+            lang = r.get("language")
+            if lang:
+                lang_counts[lang] = lang_counts.get(lang, 0) + max(1, int(r.get("size", 1)))
+
+        total_weight = sum(lang_counts.values())
+        if total_weight > 0:
+            sorted_langs = sorted(lang_counts.items(), key=lambda kv: kv[1], reverse=True)[:5]
+            palette = ["#39d353", "#26a641", "#006d32", "#0e4429", "#8b949e"]
+            computed = []
+            used_pct = 0
+            for idx, (name, weight) in enumerate(sorted_langs):
+                short_name = "Jupyter Note." if name == "Jupyter Notebook" else name
+                if idx == len(sorted_langs) - 1:
+                    pct = max(1, 100 - used_pct)
+                else:
+                    pct = max(1, round((weight / total_weight) * 100))
+                    used_pct += pct
+                computed.append((short_name, pct, palette[idx]))
+            if sum(x[1] for x in computed) == 100:
+                langs = computed
+
+        since = (datetime.utcnow() - timedelta(days=365)).strftime("%Y-%m-%d")
+        prs_res = github_get(f"https://api.github.com/search/issues?q=author:{username}+type:pr+created:>={since}")
+        issues_res = github_get(f"https://api.github.com/search/issues?q=author:{username}+type:issue+created:>={since}")
+        stats["prs"] = int(prs_res.get("total_count", stats["prs"]))
+        stats["issues"] = int(issues_res.get("total_count", stats["issues"]))
+    except Exception as exc:
+        print(f"Warning: GitHub REST API partial fallback ({exc})")
+
+    return stats, langs, repo_stars
 
 
 def compute_streaks(days):
@@ -69,14 +140,19 @@ def fmt_short_date(date_str):
     return dt.strftime("%b %d, %Y").replace(" 0", " ")
 
 
-def build_stats_svg():
-    # Matching the exact stats card from the video (Commits: 477, PRs: 8, Issues: 0, Stars: 0, Repos: 11)
+def build_stats_svg(stats):
+    def log_rows(val, max_val):
+        if val <= 0:
+            return 0
+        return max(2, min(10, round((math.log10(val + 1) / math.log10(max(10, max_val) + 1)) * 10)))
+
+    max_v = max(stats["commits"], 500)
     metrics = [
-        ("Commits", 477, 10),
-        ("PRs", 8, 4),
-        ("Issues", 0, 0),
-        ("Stars", 0, 0),
-        ("Repos", 11, 5),
+        ("Commits", stats["commits"], log_rows(stats["commits"], max_v)),
+        ("PRs", stats["prs"], log_rows(stats["prs"], max_v)),
+        ("Issues", stats["issues"], log_rows(stats["issues"], max_v)),
+        ("Stars", stats["stars"], log_rows(stats["stars"], max_v)),
+        ("Repos", stats["repos"], log_rows(stats["repos"], max_v)),
     ]
     blocks = []
     labels = []
@@ -155,14 +231,7 @@ def build_stats_svg():
     return svg
 
 
-def build_languages_svg():
-    langs = [
-        ("Jupyter Note.", 80, "#39d353"),
-        ("Python", 11, "#26a641"),
-        ("HTML", 5, "#006d32"),
-        ("C++", 3, "#0e4429"),
-        ("JavaScript", 1, "#8b949e"),
-    ]
+def build_languages_svg(langs):
     # 10x10 grid = 100 squares
     grid_colors = []
     for _, pct, color in langs:
@@ -400,7 +469,7 @@ def build_contributions_svg(days):
     return svg
 
 
-def build_projects_svgs():
+def build_projects_svgs(repo_stars=None):
     # Header bar (880x44) with sweeping 24-square green bar
     rng = random.Random(606)
     bar_rects = []
@@ -439,11 +508,12 @@ def build_projects_svgs():
   {"".join(bar_rects)}
 </svg>'''
 
+    repo_stars = repo_stars or {}
     repos = [
-        ("Dream_Trip_Planner", "github.com/aaryangupta01/Dream_Trip_Planner", "HTML", "#e34c26", 0),
-        ("Lost-and-Found", "github.com/aaryangupta01/Lost-and-Found", "HTML", "#e34c26", 0),
-        ("Pothole-Detector-AI", "github.com/aaryangupta01/Pothole-detector-AI", "Python", "#3572A5", 0),
-        ("Agentic-AI", "github.com/aaryangupta01/Agentic-AI", "Jupyter Notebook", "#DA5B0B", 0),
+        ("Dream_Trip_Planner", "github.com/aaryangupta01/Dream_Trip_Planner", "HTML", "#e34c26", repo_stars.get("dream_trip_planner", 0)),
+        ("Lost-and-Found", "github.com/aaryangupta01/Lost-and-Found", "HTML", "#e34c26", repo_stars.get("lost-and-found", 0)),
+        ("Pothole-Detector-AI", "github.com/aaryangupta01/Pothole-detector-AI", "Python", "#3572A5", repo_stars.get("pothole-detector-ai", 0)),
+        ("Agentic-AI", "github.com/aaryangupta01/Agentic-AI", "Jupyter Notebook", "#DA5B0B", repo_stars.get("agentic-ai", 0)),
     ]
 
     card_svgs = []
@@ -825,11 +895,12 @@ if __name__ == "__main__":
     out_dir.mkdir(parents=True, exist_ok=True)
 
     days = fetch_contributions(USERNAME)
-    (out_dir / "stats.svg").write_text(build_stats_svg(), encoding="utf-8")
-    (out_dir / "languages.svg").write_text(build_languages_svg(), encoding="utf-8")
+    stats, langs, repo_stars = fetch_github_stats(USERNAME, days)
+    (out_dir / "stats.svg").write_text(build_stats_svg(stats), encoding="utf-8")
+    (out_dir / "languages.svg").write_text(build_languages_svg(langs), encoding="utf-8")
     (out_dir / "contributions.svg").write_text(build_contributions_svg(days), encoding="utf-8")
     (out_dir / "stack-v2.svg").write_text(build_stack_svg(), encoding="utf-8")
-    p_header, p_cards = build_projects_svgs()
+    p_header, p_cards = build_projects_svgs(repo_stars)
     (out_dir / "projects-header.svg").write_text(p_header, encoding="utf-8")
     for idx, c_svg in enumerate(p_cards, 1):
         (out_dir / f"proj-{idx}.svg").write_text(c_svg, encoding="utf-8")
